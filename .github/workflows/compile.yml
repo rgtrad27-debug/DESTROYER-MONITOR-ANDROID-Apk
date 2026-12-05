@@ -26,6 +26,23 @@ jobs:
         run: |
           unzip -q DESTROYER-MONITOR-ANDROID-FONTE-CORRIGIDO.zip
           test -f destroyer_android_merged/app/build.gradle
+      - name: Keep password eye centered when the form reflows
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("destroyer_android_merged/app/src/main/python/login.html")
+          s = p.read_text(encoding="utf-8")
+          old = ".password-toggle{position:absolute;z-index:2;right:8px;top:0;bottom:0;transform:none;"
+          new = ".password-toggle{position:absolute;z-index:2;right:8px;top:50%;bottom:auto;transform:translateY(-50%);"
+          if old not in s:
+              raise SystemExit("CSS original do botão do olho não encontrado; interrompendo para evitar alteração incorreta.")
+          s = s.replace(old, new, 1)
+          s = s.replace("min-width:38px;margin:auto 0;padding:0;", "min-width:38px;margin:0;padding:0;", 1)
+          p.write_text(s, encoding="utf-8")
+          check = p.read_text(encoding="utf-8")
+          assert "top:50%;bottom:auto;transform:translateY(-50%)" in check
+          print("Olho centralizado pelo centro geométrico do campo.")
+          PY
       - name: Compile
         working-directory: destroyer_android_merged
         run: gradle --no-daemon assembleDebug
