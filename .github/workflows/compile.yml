@@ -1,0 +1,30 @@
+name: Compile Android APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Extract project
+        run: |
+          unzip -q DESTROYER-MONITOR-ANDROID-FONTE-CORRIGIDO.zip
+          test -f destroyer_android_merged/app/build.gradle
+      - name: Compile
+        working-directory: destroyer_android_merged
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DESTROYER-MONITOR-ANDROID-APK
+          path: destroyer_android_merged/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
