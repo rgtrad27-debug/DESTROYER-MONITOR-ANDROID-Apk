@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           root = Path("destroyer_android_merged/app/src/main")
           gradle = Path("destroyer_android_merged/app/build.gradle")
           g = gradle.read_text(encoding="utf-8")
@@ -90,6 +91,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 """
           html = html[:start] + original_news + html[end:]
+          html = re.sub(r"\\.news-translate-btn\\{[^}]*\\}", "", html)
+          html = re.sub(r"\\.news-translation(?:\\.open)?\\{[^}]*\\}", "", html)
           index.write_text(html, encoding="utf-8")
           login = root / "python/login.html"
           s = login.read_text(encoding="utf-8")
