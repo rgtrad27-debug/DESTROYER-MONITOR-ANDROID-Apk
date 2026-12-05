@@ -107,8 +107,6 @@ document.addEventListener('DOMContentLoaded', function () {
           assert all(dep in gradle.read_text(encoding="utf-8") for dep in required)
           print("Notícias restauradas exatamente ao APK 2.0 original; leitor abre dentro da WebView Android. Olho centralizado por Grid.")
           assert all(dep in gradle.read_text(encoding="utf-8") for dep in required)
-          assert "top:50%;bottom:auto;transform:translateY(-50%)" in login.read_text(encoding="utf-8")
-          print("Dependências ML Kit 17.0.3/17.0.6 restauradas; olho alinhado pelo centro geométrico.")
           PY
       - name: Compile
         working-directory: destroyer_android_merged
