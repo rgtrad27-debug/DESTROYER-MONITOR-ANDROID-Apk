@@ -104,8 +104,8 @@ document.addEventListener('DOMContentLoaded', function () {
           login.write_text(s, encoding="utf-8")
           check = index.read_text(encoding="utf-8")
           assert '<button class="news-translate-btn"' not in check
-          assert 'target="_blank"' in check
-          assert "api/translate" not in check
+          assert 'data-news-url=' in check
+          assert "/api/translate?url=" in check
           assert "display:grid;grid-template-columns:minmax(0,1fr)" in login.read_text(encoding="utf-8")
           assert all(dep in gradle.read_text(encoding="utf-8") for dep in required)
           print("Notícias restauradas exatamente ao APK 2.0 original; leitor abre dentro da WebView Android. Olho centralizado por Grid.")
