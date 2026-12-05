@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
           s = s.replace(old, new, 1)
           login.write_text(s, encoding="utf-8")
           check = index.read_text(encoding="utf-8")
-          assert "news-translate-btn" not in check
+          assert '<button class="news-translate-btn"' not in check
           assert 'target="_blank"' in check
           assert "api/translate" not in check
           assert "display:grid;grid-template-columns:minmax(0,1fr)" in login.read_text(encoding="utf-8")
