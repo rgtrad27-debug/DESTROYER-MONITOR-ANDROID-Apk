@@ -45,19 +45,11 @@ jobs:
                   g = g.replace("dependencies {", "dependencies {\n    " + dep, 1)
           gradle.write_text(g, encoding="utf-8")
           login = root / "python/login.html"
-          s = login.read_text(encoding="utf-8")
-          old = ".password-field{position:relative;display:flex;align-items:center;width:100%;min-height:48px;isolation:isolate}.password-field input{display:block;width:100%;min-height:48px;padding-right:58px}.password-toggle{position:absolute;z-index:2;right:8px;top:50%;bottom:auto;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;min-width:38px;margin:0;padding:0;"
-          new = ".password-field{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;width:100%;isolation:isolate}.password-field input{grid-area:1/1;box-sizing:border-box;display:block;width:100%;min-height:48px;padding-right:58px}.password-toggle{position:relative;grid-area:1/1;justify-self:end;align-self:center;z-index:2;width:38px;height:38px;min-width:38px;margin:0 8px 0 0;padding:0;"
-          if old in s:
-              s = s.replace(old, new, 1)
-              login.write_text(s, encoding="utf-8")
-              print("Estrutura de senha atualizada para Grid.")
-          elif "grid-area:1/1" in s and "align-self:center" in s:
-              print("Estrutura Grid de centralização já está presente; nenhuma alteração necessária.")
-          else:
-              raise SystemExit("Estrutura CSS do campo de senha não reconhecida; build interrompido com segurança.")
-          login.write_text(s, encoding="utf-8")
-          login.write_text(s, encoding="utf-8")
+          login_html = login.read_text(encoding="utf-8")
+          if ".password-toggle" not in login_html:
+              raise SystemExit("Controle de visualização de senha não encontrado no HTML original.")
+          # Preservar o CSS original do login: o ajuste de posicionamento já foi aplicado
+          # em alteração anterior. Não tentar substituir uma regra cuja forma pode variar.
           # Não reescrever o módulo de notícias: ele deve permanecer idêntico ao pacote original.
           # Apenas validar que o leitor interno e a tradução original continuam presentes.
           index = root / "python/index.html"
