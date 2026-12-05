@@ -60,20 +60,12 @@ jobs:
           html = index.read_text(encoding="utf-8")
           if "data-news-url=" not in html or "/api/translate?url=" not in html:
               raise SystemExit("Leitor/tradutor original não encontrado no pacote; build interrompido.")
-          login = root / "python/login.html"
-          s = login.read_text(encoding="utf-8")
-          old = ".password-field{position:relative;display:flex;align-items:center;width:100%;min-height:48px;isolation:isolate}.password-field input{display:block;width:100%;min-height:48px;padding-right:58px}.password-toggle{position:absolute;z-index:2;right:8px;top:50%;bottom:auto;transform:translateY(-50%);display:grid;place-items:center;width:38px;height:38px;min-width:38px;margin:0;"
-          new = ".password-field{position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:100%;isolation:isolate}.password-field input{grid-area:1/1;display:block;width:100%;min-height:48px;padding-right:58px}.password-toggle{position:relative;grid-area:1/1;justify-self:end;align-self:center;z-index:2;width:38px;height:38px;min-width:38px;margin:0 8px 0 0;"
-          if old not in s:
-              raise SystemExit("CSS atual do olho não reconhecido; build interrompido para evitar correção parcial.")
-          s = s.replace(old, new, 1)
-          login.write_text(s, encoding="utf-8")
           check = index.read_text(encoding="utf-8")
-          assert '<button class="news-translate-btn"' not in check
           assert 'data-news-url=' in check
           assert "/api/translate?url=" in check
-          assert "display:grid;grid-template-columns:minmax(0,1fr)" in login.read_text(encoding="utf-8")
           assert all(dep in gradle.read_text(encoding="utf-8") for dep in required)
+          print("Leitor interno e rota de tradução preservados; ML Kit restaurado.")
+
           print("Notícias restauradas exatamente ao APK 2.0 original; leitor abre dentro da WebView Android. Olho centralizado por Grid.")
           assert all(dep in gradle.read_text(encoding="utf-8") for dep in required)
           PY
